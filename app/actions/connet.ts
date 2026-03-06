@@ -16,11 +16,13 @@ const connect = async () => {
       .connect(process.env.MONGO_URI, {
         dbName: "learning",
         bufferCommands: false,
-        // إعدادات محسّنة للاتصال
-        serverSelectionTimeoutMS: 30000, // 30 ثانية
+        serverSelectionTimeoutMS: 30000,
         socketTimeoutMS: 45000,
         connectTimeoutMS: 30000,
         maxPoolSize: 10,
+        // إضافة هذه الخيارات مهمة لـ Atlas
+        retryWrites: true,
+        w: "majority",
       })
       .then(() => {
         console.log("DB connected successfully!");

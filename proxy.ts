@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { authRoutes, ProtectedRoutes } from "./routes";
 
-export async function middleware(req: NextRequest, res: NextResponse) {
+export async function proxy(req: NextRequest, res: NextResponse) {
   const token = req.cookies.get("token")?.value;
   const path = req.nextUrl;
   console.log(token);
