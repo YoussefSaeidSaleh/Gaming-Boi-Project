@@ -21,19 +21,18 @@ export const signup = async (data: any) => {
     if (existingUser) {
       return { error: "User with this email already exists" };
     }
-
+    
     const hashedPassword = await bcrypt.hash(data.password, 10);
     const user = await User.create({ ...data, password: hashedPassword });
     return { success: "User created successfully" };
   } catch (error: any) {
     console.error("Signup error:", error);
     // التعامل مع الخطأ بشكل آمن
-    return {
-      error: "User creation failed",
-      details:
-        error && typeof error === "object" && "message" in error
-          ? error.message
-          : "Unknown error during signup",
+    return { 
+      error: "User creation failed", 
+      details: error && typeof error === 'object' && 'message' in error 
+        ? error.message 
+        : "Unknown error during signup" 
     };
   }
 };
@@ -55,27 +54,24 @@ export const login = async (data: { email: string; password: string }) => {
     const userObj = JSON.parse(JSON.stringify(user));
     const token = await generateToken({ id: user._id });
     console.log("Generated token:", token.substring(0, 10) + "...");
-
+    
     try {
-      cookie.set("token", token, {
-        httpOnly: true,
-        maxAge: JWT_EXPIRES,
-        path: "/",
-        secure: process.env.NODE_ENV === "production",
-        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      });
-      console.log("Cookie set successfully");
-    } catch (cookieError) {
-      console.error("Error setting cookie:", cookieError);
-      // تصحيح التعامل مع نوع unknown
-      return {
-        error: "Login failed - cookie error",
-        details:
-          cookieError instanceof Error
-            ? cookieError.message
-            : "Unknown cookie error",
-      };
-    }
+  cookie.set("token", token, {
+    httpOnly: true,
+    maxAge: JWT_EXPIRES,
+    path: "/",
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  } );
+  console.log("Cookie set successfully");
+} catch (cookieError) {
+  console.error("Error setting cookie:", cookieError);
+  // تصحيح التعامل مع نوع unknown
+  return { 
+    error: "Login failed - cookie error", 
+    details: cookieError instanceof Error ? cookieError.message : "Unknown cookie error" 
+  };
+}
 
     return { success: "Login successful", data: userObj };
   } catch (error: any) {
@@ -83,6 +79,7 @@ export const login = async (data: { email: string; password: string }) => {
     return { error: "Login failed", details: error.message };
   }
 };
+
 
 // review game update
 export const protect = async () => {

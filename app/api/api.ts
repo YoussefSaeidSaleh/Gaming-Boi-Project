@@ -8,13 +8,13 @@ export const searchGames = async function (
   page = 1,
   filters?: { filterName: string; option: string }[],
   page_size = 20,
-  cache: number = 0
+  cache: number = 0,
 ) {
   const data = await fetchFn(
     `${APIURL}games?search=${query}&page_size=${page_size}&page=${page}&${filters
       ?.map((filter: any) => `${filter.filterName}=${filter.option}&`)
       .join("")}&key=${KEY}`,
-    cache
+    cache,
   );
   const count = data.count;
 
@@ -25,10 +25,10 @@ export const getGame = async function (id: string) {
   try {
     const data = await fetchFn(`${APIURL}games/${id}?key=${KEY}`);
     const screenshots = await fetchFn(
-      `${APIURL}games/${id}/screenshots?&key=${KEY}`
+      `${APIURL}games/${id}/screenshots?&key=${KEY}`,
     );
     const similar = await fetchFn(
-      `${APIURL}games/${id}/game-series?key=${KEY}`
+      `${APIURL}games/${id}/game-series?key=${KEY}`,
     );
     return { data, screenshots, similar };
   } catch (err) {
@@ -38,7 +38,7 @@ export const getGame = async function (id: string) {
 
 export const getGameFromgenres = async function (genre = "51") {
   const data = await fetchFn(
-    `${APIURL}games?genres=${genre}&page_size=15&key=${KEY}`
+    `${APIURL}games?genres=${genre}&page_size=15&key=${KEY}`,
   );
   return data;
 };
@@ -46,12 +46,12 @@ export const getGameFromgenres = async function (genre = "51") {
 export const gamebyplatforms = async function (
   id: string,
   page = 1,
-  page_size = 20
+  page_size = 20,
 ) {
   const data = await fetchFn(
     `${APIURL}games?platforms=${id}&page_size${
       page_size || 40
-    }&page=${page}&key=${KEY}`
+    }&page=${page}&key=${KEY}`,
   );
   return data;
 };

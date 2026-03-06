@@ -11,14 +11,16 @@ const connect = async () => {
 
   console.log("Connecting to MongoDB...");
 
-  cached.promise =
-    cached.promise ||
-    mongoose
+  if (!cached.promise) {
+    cached.promise = mongoose
       .connect(process.env.MONGO_URI, {
         dbName: "learning",
         bufferCommands: false,
-        serverSelectionTimeoutMS: 15000, // الانتظار لمدة 15 ثانية قبل إظهار خطأ
-        heartbeatFrequencyMS: 10000,
+        // إعدادات محسّنة للاتصال
+        serverSelectionTimeoutMS: 30000, // 30 ثانية
+        socketTimeoutMS: 45000,
+        connectTimeoutMS: 30000,
+        maxPoolSize: 10,
       })
       .then(() => {
         console.log("DB connected successfully!");
@@ -26,8 +28,10 @@ const connect = async () => {
       })
       .catch((err) => {
         console.error("MongoDB connection error:", err);
+        cached.promise = null;
         throw err;
       });
+  }
 
   try {
     cached.conn = await cached.promise;
